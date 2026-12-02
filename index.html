@@ -110,6 +110,13 @@ html.s-js .s-rv[style*="grid"].in>*{opacity:1;transform:none}
 @keyframes payTap{0%,100%{transform:translate(10px,26px) rotate(-12deg)}40%{transform:translate(0,-34px) rotate(-12deg)}50%{transform:translate(0,-28px) scale(.92) rotate(-12deg)}62%{transform:translate(0,-34px) rotate(-12deg)}}
 @keyframes payRipple{0%,48%{opacity:0;transform:scale(.3)}52%{opacity:.9;transform:scale(1)}85%,100%{opacity:0;transform:scale(5)}}
 @media (prefers-reduced-motion: reduce){.pay-btn,.pay-ripple,.pay-finger{animation:none}}
+.pay-bar{position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(7,7,10,0),rgba(7,7,10,.92) 30%);transform:translateY(110%);transition:transform .35s ease}
+.pay-bar.on{transform:none}
+.pay-bar a{display:flex;align-items:center;justify-content:center;gap:10px;max-width:520px;margin:0 auto;min-height:56px;border-radius:999px;background:#00F5D4;color:#07070A;text-decoration:none;font-family:Anton,sans-serif;font-size:21px;letter-spacing:.04em;box-shadow:0 0 0 1px rgba(0,245,212,.45),0 10px 30px rgba(0,245,212,.3);animation:payBlink 2.4s ease-in-out infinite}
+.pay-bar small{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;letter-spacing:0;opacity:.8}
+body.has-pay-bar{padding-bottom:84px}
+body.has-pay-bar .s-wa{bottom:96px!important}
+@media (prefers-reduced-motion: reduce){.pay-bar a{animation:none}.pay-bar{transition:none}}
 </style>
 <!-- TOUS LES LIENS ET LES PRIX SONT DANS config/config.js -->
 <script src="config/config.js"></script>
@@ -629,6 +636,8 @@ fbq('track', 'PageView');
 </div>
 </footer>
 
+<div class="pay-bar" id="pay-bar"><a href="#offre" data-link="paiement">PAYER MAINTENANT <small>· <span data-cfg="prix">2 500 F</span></small></a></div>
+<script>(function(){var b=document.getElementById('pay-bar'),o=document.getElementById('offre');document.body.classList.add('has-pay-bar');var vis=false;function u(){var y=window.scrollY||0;var show=y>420;if(o){var r=o.getBoundingClientRect();if(r.top<window.innerHeight&&r.bottom>0)show=false;}if(show!==vis){vis=show;b.classList.toggle('on',show);}}window.addEventListener('scroll',u,{passive:true});u();})();</script>
 <a href="#" data-link="whatsapp1" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp" class="s-wa" style="position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 56px; height: 56px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.45)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"></path><path d="M9 9.5c.3 1.8 2.6 4.2 4.6 4.6l1.2-1.2 2 1-.4 1.6c-3.6.4-8-4-7.6-7.6l1.6-.4 1 2z"></path></svg></a>
 
 </div>
